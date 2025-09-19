@@ -1,0 +1,173 @@
+.main-content {
+    padding: 2rem;
+    background-color: #141414;
+    color: #fff;
+  
+    &__hero {
+      position: relative;
+      margin-bottom: 3rem;
+      border-radius: 12px;
+      overflow: hidden;
+      height: 70vh; /* hero height for cinematic look */
+      display: flex;
+      align-items: center;
+  
+      &-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        padding: 3rem;
+        background: linear-gradient(
+          to right,
+          rgba(0, 0, 0, 0.85) 30%,
+          rgba(0, 0, 0, 0.2) 70%,
+          transparent
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        z-index: 2;
+        max-width: 600px; /* keep content readable */
+      }
+  
+      &-bg {
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          filter: brightness(0.8);
+        }
+      }
+    }
+  
+    &__title {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+  
+    &__meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      color: #bbb;
+  
+      .dot {
+        width: 6px;
+        height: 6px;
+        background: #bbb;
+        border-radius: 50%;
+        display: inline-block;
+      }
+    }
+  
+    &__desc {
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #ddd;
+    }
+  
+    &__button {
+      background-color: #e50914;
+      border: none;
+      color: #fff;
+      padding: 1rem 2.5rem;
+      border-radius: 6px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      align-self: flex-start; /* keep button aligned to content, not stretched */
+  
+      &:hover {
+        background-color: #f40612;
+        transform: scale(1.05);
+      }
+    }
+  
+    &__section {
+      margin-bottom: 2.5rem;
+  
+      &-title {
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+        font-weight: 600;
+      }
+    }
+  
+    &__movie-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+  
+    &__movie-card {
+      background-color: #222;
+      border-radius: 8px;
+      overflow: hidden;
+      text-align: center;
+      padding: 0.5rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+  
+      &:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      }
+  
+      img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        margin-bottom: 0.5rem;
+        border-radius: 6px;
+      }
+  
+      span {
+        display: block;
+        font-size: 0.95rem;
+        margin-bottom: 0.5rem;
+        color: #eee;
+      }
+    }
+  }
+  
+  /* Card-level Watch Now buttons */
+  .watch-now-btn {
+    background-color: #e50914;
+    border: none;
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  
+    &:hover {
+      background-color: #f40612;
+    }
+  }
+  
+  /* Spinner animation */
+  .spinner {
+    border: 6px solid rgba(255, 255, 255, 0.2);
+    border-top: 6px solid #e50914;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    margin: 2rem auto;
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
